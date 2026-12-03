@@ -8,7 +8,8 @@
 <style>
  html,body{margin:0;height:100%;background:#fff}
  #app{position:fixed;inset:0;width:100%;height:100%;border:0}
- #fb{position:fixed;left:0;right:0;bottom:0;padding:8px;font:13px -apple-system,sans-serif;background:#fff8e6;text-align:center;display:none}
+ #fb{position:fixed;left:0;right:0;top:0;padding:8px 36px 8px 8px;padding-top:calc(8px + env(safe-area-inset-top));font:13px -apple-system,sans-serif;background:#fff8e6;text-align:center;display:none;z-index:2}
+ #fb button{position:absolute;right:6px;bottom:4px;border:0;background:none;font-size:18px;line-height:1;padding:4px 8px;color:#555}
 </style>
 </head>
 <body>
@@ -20,7 +21,19 @@
  src="https://script.google.com/macros/s/AKfycbz6rj4JP3oEqOfYWoN3-qCuJ4E9ANCpvksAvMiY3ygMH6NsDsD8kRgrNQ6ylEwZaIxx/exec"
  allow="geolocation *; clipboard-read *; clipboard-write *; fullscreen *; web-share *"
  referrerpolicy="no-referrer-when-downgrade"></iframe>
-<div id="fb">畫面空白？<a href="https://script.google.com/a/~/macros/s/AKfycbz6rj4JP3oEqOfYWoN3-qCuJ4E9ANCpvksAvMiY3ygMH6NsDsD8kRgrNQ6ylEwZaIxx/exec" target="_top">改用直接開啟</a></div>
-<script>setTimeout(function(){document.getElementById('fb').style.display='block'},8000);</script>
+<div id="fb"><span id="fbT">畫面空白？</span><a href="https://script.google.com/a/~/macros/s/AKfycbz6rj4JP3oEqOfYWoN3-qCuJ4E9ANCpvksAvMiY3ygMH6NsDsD8kRgrNQ6ylEwZaIxx/exec" target="_top">改用直接開啟</a><button type="button" id="fbX" aria-label="關閉">×</button></div>
+<script>
+/* T-340 修改員A：平台（19.249 起）載入後會從框內送 {mikan:'shown'|'ready'}；收到就不顯示／收起黃條。
+   黃條改放頂端並可按 × 關閉，不再蓋住平台底部分頁列。只接受 Apps Script 框的來源。 */
+(function(){var fb=document.getElementById('fb'),ok=0;
+ var tm=setTimeout(function(){if(!ok)fb.style.display='block';},8000);
+ function hide(){ok=1;clearTimeout(tm);fb.style.display='none';}
+ document.getElementById('fbX').onclick=hide;
+ window.addEventListener('message',function(e){
+  if(!/^https:\/\/([a-z0-9-]*-script\.googleusercontent\.com|script\.google\.com)$/.test(e.origin||''))return;   // 平台框來源例：https://n-xxxx-0lu-script.googleusercontent.com
+  var d=e.data;if(d&&typeof d==='object'&&(d.mikan==='shown'||d.mikan==='ready'))hide();
+ });
+})();
+</script>
 </body>
 </html>
