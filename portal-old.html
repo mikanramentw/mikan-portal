@@ -1,0 +1,63 @@
+<!doctype html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>柑橘集團 AI 企業管理平台</title>
+<meta name="robots" content="noindex">
+<style>
+:root{--bg:#fff7ef;--fg:#2b2b2b;--btn:#c25e00;--btnfg:#fff;--line:#e3c9b0}
+@media (prefers-color-scheme:dark){:root{--bg:#1d1a17;--fg:#f2ede8;--btn:#f39a3e;--btnfg:#1d1a17;--line:#4a3f35}}
+body{margin:0;min-height:100vh;display:flex;align-items:center;justify-content:center;background:var(--bg);color:var(--fg);font-family:-apple-system,"PingFang TC","Noto Sans TC","Segoe UI",Roboto,sans-serif;padding:20px;box-sizing:border-box}
+main{max-width:440px;width:100%;text-align:center}
+.langs{display:flex;gap:10px;margin:0 0 32px}
+.langs button{flex:1;font:inherit;font-size:18px;font-weight:600;padding:14px 4px;border-radius:12px;border:2px solid var(--line);background:transparent;color:var(--fg);cursor:pointer}
+.langs button[aria-pressed="true"]{border-color:var(--btn);background:var(--btn);color:var(--btnfg)}
+h1{font-size:26px;line-height:1.35;margin:0 0 12px}
+p{font-size:18px;line-height:1.6;margin:0 0 24px}
+a.btn{display:block;background:var(--btn);color:var(--btnfg);text-decoration:none;font-size:22px;font-weight:700;padding:20px;border-radius:14px}
+small{display:block;margin-top:18px;font-size:15px;line-height:1.5;opacity:.8}
+</style>
+</head>
+<body>
+<main>
+<div class="langs" role="group" aria-label="Language">
+<button type="button" data-lang="zh" lang="zh-Hant">中文</button>
+<button type="button" data-lang="en" lang="en">English</button>
+<button type="button" data-lang="vi" lang="vi">Tiếng Việt</button>
+</div>
+<h1 data-t="title">柑橘集團 AI 企業管理平台</h1>
+<p data-t="desc">請按下方按鈕進入平台（打卡、排班、簽呈、需求單）。</p>
+<!-- 12/2 Alvin 定：切換前先指舊正式平台；12/4 凌晨切換當晚只改下面這一行 href 為 alvin@ 新正式部署 /exec；換部署 ID 時，/a/~/ 格式要保留 -->
+<a class="btn" id="go" data-t="go" href="https://script.google.com/a/~/macros/s/AKfycbz6rj4JP3oEqOfYWoN3-qCuJ4E9ANCpvksAvMiY3ygMH6NsDsD8kRgrNQ6ylEwZaIxx/exec">進入平台</a>
+<small data-t="bookmark">請把這一頁加入書籤或手機主畫面。</small>
+<small data-t="help">打不開時：先登出手機瀏覽器裡其他 Google 帳號，或用無痕（私密瀏覽）開這一頁。</small>
+</main>
+<script>
+(function(){
+var T={
+zh:{html:"zh-Hant",title:"柑橘集團 AI 企業管理平台",desc:"請按下方按鈕進入平台（打卡、排班、簽呈、需求單）。",go:"進入平台",bookmark:"請把這一頁加入書籤或手機主畫面。",help:"打不開時：先登出手機瀏覽器裡其他 Google 帳號，或用無痕（私密瀏覽）開這一頁。"},
+en:{html:"en",title:"Mikan Group AI Enterprise Management Platform",desc:"Tap the button below to enter the platform (clock in/out, shift schedules, approval requests, request forms).",go:"Enter Platform",bookmark:"Bookmark this page or add it to your phone’s home screen.",help:"If it won’t open: sign out of your other Google accounts in this browser, or open this page in a private window."},
+vi:{html:"vi",title:"Nền tảng quản lý doanh nghiệp AI của Tập đoàn Mikan",desc:"Bấm nút bên dưới để vào hệ thống (chấm công, xếp ca, tờ trình, phiếu yêu cầu).",go:"Vào hệ thống",bookmark:"Hãy lưu trang này vào dấu trang hoặc thêm vào màn hình chính của điện thoại.",help:"Nếu không mở được: hãy đăng xuất các tài khoản Google khác trong trình duyệt, hoặc mở trang này bằng cửa sổ riêng tư."}
+};
+function pick(){
+try{var s=localStorage.getItem("portalLang");if(T[s])return s;}catch(e){}
+var l=(navigator.language||"").toLowerCase();
+if(l.indexOf("zh")===0)return "zh";
+if(l.indexOf("vi")===0)return "vi";
+return "en";
+}
+function apply(k){
+var d=T[k];document.documentElement.lang=d.html;document.title=d.title;
+var els=document.querySelectorAll("[data-t]");
+for(var i=0;i<els.length;i++){els[i].textContent=d[els[i].getAttribute("data-t")];}
+var bs=document.querySelectorAll(".langs button");
+for(var j=0;j<bs.length;j++){bs[j].setAttribute("aria-pressed",bs[j].getAttribute("data-lang")===k?"true":"false");}
+}
+var bs=document.querySelectorAll(".langs button");
+for(var i=0;i<bs.length;i++){bs[i].addEventListener("click",function(){var k=this.getAttribute("data-lang");try{localStorage.setItem("portalLang",k);}catch(e){}apply(k);});}
+apply(pick());
+})();
+</script>
+</body>
+</html>
