@@ -5,37 +5,29 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="robots" content="noindex">
 <title>柑橘集團AI企業管理平台</title>
+<!-- 12/4 入口頁修改員（DEC-202612041230-Alvin-入口頁改直接跳轉）：不再用 iframe 內嵌。
+ 打開 harimotoshoji.com 就直接跳到平台 /exec，原網址的參數（?k= 等）與 # 後面原樣帶過去。
+ 切換新專案時：只改下面 T 這一行（新 /exec），做法一樣是跳轉，不要再改回內嵌。
+ 退回：T 改回舊 /exec。舊版備份：倉庫內 portal-old.html（語言切換＋按鈕版）；12/3 內嵌版在雲端「搬雲端_程式」index_iframe_backup_20261204.html。 -->
+<script>
+var T='https://script.google.com/macros/s/AKfycbz6rj4JP3oEqOfYWoN3-qCuJ4E9ANCpvksAvMiY3ygMH6NsDsD8kRgrNQ6ylEwZaIxx/exec';
+var U=T+(location.search||'')+(location.hash||'');
+try{location.replace(U);}catch(e){location.href=U;}
+</script>
+<noscript><meta http-equiv="refresh" content="0;url=https://script.google.com/macros/s/AKfycbz6rj4JP3oEqOfYWoN3-qCuJ4E9ANCpvksAvMiY3ygMH6NsDsD8kRgrNQ6ylEwZaIxx/exec"></noscript>
 <style>
  html,body{margin:0;height:100%;background:#fff}
- #app{position:fixed;inset:0;width:100%;height:100%;border:0}
- #fb{position:fixed;left:0;right:0;top:0;padding:8px 36px 8px 8px;padding-top:calc(8px + env(safe-area-inset-top));font:13px -apple-system,sans-serif;background:#fff8e6;text-align:center;display:none;z-index:2}
- #fb button{position:absolute;right:6px;bottom:4px;border:0;background:none;font-size:18px;line-height:1;padding:4px 8px;color:#555}
+ body{display:flex;align-items:center;justify-content:center;font:16px -apple-system,"PingFang TC","Noto Sans TC",sans-serif;color:#333;text-align:center}
+ a{color:#d2691e}
+ p{margin:8px 16px}
 </style>
 </head>
 <body>
-<!-- 12/3 入口頁修改員：harimotoshoji.com 首頁＝m-test.html 同一做法（iPhone 三種開法實測通過），打開就是平台登入頁，網址列維持 harimotoshoji.com。
- 用 iframe 內嵌 PROD /exec。前提：doGet 回傳的 HtmlOutput 要 setXFrameOptionsMode(ALLOWALL)（19.248 起已有），否則框內空白。
- iOS Safari 預設擋第三方 cookie → 框內以匿名身分提供（部署＝Anyone），不會被插 /u/N/。
- 框內 localStorage 依頂層網站（harimotoshoji.com）分開存放，第一次要重新登入／裝置驗證。
- 切換新專案時：只改下面 iframe 的 src（新 /exec），並同步改黃條「改用直接開啟」連結（保留 /a/~/ 格式）。
- 退回：把本檔內容換回 portal-old.html（舊語言切換＋進入平台按鈕版）。 -->
-<iframe id="app"
- src="https://script.google.com/macros/s/AKfycbz6rj4JP3oEqOfYWoN3-qCuJ4E9ANCpvksAvMiY3ygMH6NsDsD8kRgrNQ6ylEwZaIxx/exec"
- allow="geolocation *; clipboard-read *; clipboard-write *; fullscreen *; web-share *"
- referrerpolicy="no-referrer-when-downgrade"></iframe>
-<div id="fb"><span id="fbT">畫面空白？</span><a href="https://script.google.com/a/~/macros/s/AKfycbz6rj4JP3oEqOfYWoN3-qCuJ4E9ANCpvksAvMiY3ygMH6NsDsD8kRgrNQ6ylEwZaIxx/exec" target="_top">改用直接開啟</a><button type="button" id="fbX" aria-label="關閉">×</button></div>
-<script>
-/* T-340 修改員A：平台（19.249 起）載入後會從框內送 {mikan:'shown'|'ready'}；收到就不顯示／收起黃條。
-   黃條改放頂端並可按 × 關閉，不再蓋住平台底部分頁列。只接受 Apps Script 框的來源。 */
-(function(){var fb=document.getElementById('fb'),ok=0;
- var tm=setTimeout(function(){if(!ok)fb.style.display='block';},8000);
- function hide(){ok=1;clearTimeout(tm);fb.style.display='none';}
- document.getElementById('fbX').onclick=hide;
- window.addEventListener('message',function(e){
-  if(!/^https:\/\/([a-z0-9-]*-script\.googleusercontent\.com|script\.google\.com)$/.test(e.origin||''))return;   // 平台框來源例：https://n-xxxx-0lu-script.googleusercontent.com
-  var d=e.data;if(d&&typeof d==='object'&&(d.mikan==='shown'||d.mikan==='ready'))hide();
- });
-})();
-</script>
+<div>
+<p>正在前往柑橘集團AI企業管理平台…</p>
+<p><a id="go" href="https://script.google.com/macros/s/AKfycbz6rj4JP3oEqOfYWoN3-qCuJ4E9ANCpvksAvMiY3ygMH6NsDsD8kRgrNQ6ylEwZaIxx/exec">沒自動跳轉請點這裡</a></p>
+<p style="font-size:13px;color:#777">Không tự chuyển trang? Bấm vào dòng trên.</p>
+</div>
+<script>try{document.getElementById('go').href=U;}catch(e){}</script>
 </body>
 </html>
